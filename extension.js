@@ -6,9 +6,9 @@ const vscode = require('vscode');
 const CHANGE_DEBOUNCE_MS = 80;
 
 /**
- * Lightweight zero-dependency JSON-RPC 2.0 stdio client for `geisha lsp`.
+ * Lightweight zero-dependency JSON-RPC 2.0 stdio client for `sidra lsp`.
  */
-class GeishaLspClient {
+class SidraLspClient {
   /**
    * @param {string} command
    * @param {string[]} args
@@ -47,13 +47,13 @@ class GeishaLspClient {
     this.proc.on('error', (err) => {
       this.output.appendLine(`[error] Failed to start '${this.command} ${this.args.join(' ')}': ${err.message}`);
       vscode.window.showErrorMessage(
-        `Failed to start Geisha Language Server (${this.command}): ${err.message}. Check the 'geisha.lsp.path' setting.`
+        `Failed to start Sidra Language Server (${this.command}): ${err.message}. Check the 'sidra.lsp.path' setting.`
       );
       this._rejectAll(err);
     });
     this.proc.on('exit', (code, signal) => {
-      this.output.appendLine(`[exit] geisha lsp exited (code=${code}, signal=${signal})`);
-      this._rejectAll(new Error(`geisha lsp exited (code=${code}, signal=${signal})`));
+      this.output.appendLine(`[exit] sidra lsp exited (code=${code}, signal=${signal})`);
+      this._rejectAll(new Error(`sidra lsp exited (code=${code}, signal=${signal})`));
       this.proc = null;
       this.initialized = false;
     });
@@ -90,7 +90,7 @@ class GeishaLspClient {
     this.initialized = true;
 
     for (const doc of vscode.workspace.textDocuments) {
-      if (doc.languageId === 'geisha') {
+      if (doc.languageId === 'sidra') {
         this.didOpen(doc);
       }
     }
@@ -383,15 +383,15 @@ function fromVsDiagnostic(d) {
   return out;
 }
 
-/** @type {GeishaLspClient | null} */
+/** @type {SidraLspClient | null} */
 let activeClient = null;
 
 /**
  * @param {vscode.ExtensionContext} context
  */
 async function activate(context) {
-  const output = vscode.window.createOutputChannel('Geisha Language Server');
-  const diagnostics = vscode.languages.createDiagnosticCollection('geisha');
+  const output = vscode.window.createOutputChannel('Sidra Language Server');
+  const diagnostics = vscode.languages.createDiagnosticCollection('sidra');
   context.subscriptions.push(output, diagnostics);
 
   const startClient = async () => {
@@ -399,20 +399,20 @@ async function activate(context) {
       await activeClient.stop();
       activeClient = null;
     }
-    const cfg = vscode.workspace.getConfiguration('geisha');
-    const cmd = cfg.get('lsp.path', 'geisha');
+    const cfg = vscode.workspace.getConfiguration('sidra');
+    const cmd = cfg.get('lsp.path', 'sidra');
     const args = cfg.get('lsp.args', ['lsp']);
     const cwd =
       vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders.length > 0
         ? vscode.workspace.workspaceFolders[0].uri.fsPath
         : undefined;
-    const client = new GeishaLspClient(
+    const client = new SidraLspClient(
       cmd,
       args,
       cwd,
       output,
       diagnostics,
-      () => vscode.workspace.getConfiguration('geisha').get('lsp.trace', 'off')
+      () => vscode.workspace.getConfiguration('sidra').get('lsp.trace', 'off')
     );
     activeClient = client;
     try {
@@ -425,31 +425,31 @@ async function activate(context) {
   await startClient();
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('geisha.lsp.restart', async () => {
-      output.appendLine('[info] Restarting Geisha Language Server...');
+    vscode.commands.registerCommand('sidra.lsp.restart', async () => {
+      output.appendLine('[info] Restarting Sidra Language Server...');
       await startClient();
     }),
     vscode.workspace.onDidOpenTextDocument((doc) => {
-      if (doc.languageId === 'geisha' && activeClient && activeClient.initialized) {
+      if (doc.languageId === 'sidra' && activeClient && activeClient.initialized) {
         activeClient.didOpen(doc);
       }
     }),
     vscode.workspace.onDidChangeTextDocument((e) => {
-      if (e.document.languageId === 'geisha' && activeClient && activeClient.initialized) {
+      if (e.document.languageId === 'sidra' && activeClient && activeClient.initialized) {
         activeClient.scheduleDidChange(e.document);
       }
     }),
     vscode.workspace.onDidSaveTextDocument((doc) => {
-      if (doc.languageId === 'geisha' && activeClient && activeClient.initialized) {
+      if (doc.languageId === 'sidra' && activeClient && activeClient.initialized) {
         activeClient.didSave(doc);
       }
     }),
     vscode.workspace.onDidCloseTextDocument((doc) => {
-      if (doc.languageId === 'geisha' && activeClient && activeClient.initialized) {
+      if (doc.languageId === 'sidra' && activeClient && activeClient.initialized) {
         activeClient.didClose(doc);
       }
     }),
-    vscode.languages.registerHoverProvider('geisha', {
+    vscode.languages.registerHoverProvider('sidra', {
       async provideHover(doc, pos) {
         if (!activeClient || !activeClient.initialized) return null;
         try {
@@ -468,7 +468,7 @@ async function activate(context) {
         }
       },
     }),
-    vscode.languages.registerDefinitionProvider('geisha', {
+    vscode.languages.registerDefinitionProvider('sidra', {
       async provideDefinition(doc, pos) {
         if (!activeClient || !activeClient.initialized) return null;
         try {
@@ -491,7 +491,7 @@ async function activate(context) {
         }
       },
     }),
-    vscode.languages.registerReferenceProvider('geisha', {
+    vscode.languages.registerReferenceProvider('sidra', {
       async provideReferences(doc, pos, context) {
         if (!activeClient || !activeClient.initialized) return [];
         try {
@@ -511,7 +511,7 @@ async function activate(context) {
         }
       },
     }),
-    vscode.languages.registerRenameProvider('geisha', {
+    vscode.languages.registerRenameProvider('sidra', {
       async prepareRename(doc, pos) {
         if (!activeClient || !activeClient.initialized) return null;
         activeClient.flushAllDidChanges();
@@ -535,7 +535,7 @@ async function activate(context) {
         activeClient.flushAllDidChanges();
         const openBefore = new Map();
         for (const openDoc of vscode.workspace.textDocuments) {
-          if (openDoc.languageId === 'geisha') {
+          if (openDoc.languageId === 'sidra') {
             openBefore.set(openDoc.uri.toString(), { doc: openDoc, version: openDoc.version });
           }
         }
@@ -554,7 +554,7 @@ async function activate(context) {
         if (res.changes && typeof res.changes === 'object') {
           const openAfter = new Map();
           for (const openDoc of vscode.workspace.textDocuments) {
-            if (openDoc.languageId === 'geisha') {
+            if (openDoc.languageId === 'sidra') {
               openAfter.set(openDoc.uri.toString(), openDoc);
             }
           }
@@ -575,7 +575,7 @@ async function activate(context) {
         return toVsWorkspaceEdit(res);
       },
     }),
-    vscode.languages.registerInlayHintsProvider('geisha', {
+    vscode.languages.registerInlayHintsProvider('sidra', {
       async provideInlayHints(doc, range) {
         if (!activeClient || !activeClient.initialized) return [];
         try {
@@ -612,7 +612,7 @@ async function activate(context) {
       },
     }),
     vscode.languages.registerCodeActionsProvider(
-      'geisha',
+      'sidra',
       {
         async provideCodeActions(doc, range, context) {
           if (!activeClient || !activeClient.initialized) return [];
@@ -646,7 +646,7 @@ async function activate(context) {
       },
       { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] }
     ),
-    vscode.languages.registerDocumentSymbolProvider('geisha', {
+    vscode.languages.registerDocumentSymbolProvider('sidra', {
       async provideDocumentSymbols(doc) {
         if (!activeClient || !activeClient.initialized) return [];
         try {
@@ -663,7 +663,7 @@ async function activate(context) {
       },
     }),
     vscode.languages.registerCompletionItemProvider(
-      'geisha',
+      'sidra',
       {
         async provideCompletionItems(doc, pos) {
           if (!activeClient || !activeClient.initialized) return [];

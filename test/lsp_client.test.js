@@ -12,16 +12,16 @@ const registered = {
 };
 
 const docA = {
-  uri: { toString: () => 'file:///proj/a.gsa' },
-  languageId: 'geisha',
+  uri: { toString: () => 'file:///proj/a.sdr' },
+  languageId: 'sidra',
   version: 1,
   _text: 'pub def foo(): Int = 1\n',
   getText() { return this._text; },
 };
 
 const docB = {
-  uri: { toString: () => 'file:///proj/b.gsa' },
-  languageId: 'geisha',
+  uri: { toString: () => 'file:///proj/b.sdr' },
+  languageId: 'sidra',
   version: 1,
   _text: 'use a.foo\ndef main(): Int = foo()\n',
   getText() { return this._text; },
@@ -133,7 +133,7 @@ async function main() {
 
   const wsEdit = await registered.renameProvider.provideRenameEdits(docA, new Position(0, 8), 'bar');
   assert(wsEdit, 'expected non-null WorkspaceEdit');
-  const bEdits = wsEdit.edits.filter((e) => e.uri === 'file:///proj/b.gsa');
+  const bEdits = wsEdit.edits.filter((e) => e.uri === 'file:///proj/b.sdr');
   assert.strictEqual(bEdits.length, 2, `expected 2 edits in docB, got ${JSON.stringify(bEdits)}`);
   // Line numbers MUST reflect the flushed docB buffer (lines 1 and 2, NOT stale 0 and 1)!
   assert.deepStrictEqual(
@@ -152,7 +152,7 @@ async function main() {
     new Position(0, 8),
     { includeDeclaration: true }
   );
-  const bRefLines = refs.filter((r) => r.uri.toString() === 'file:///proj/b.gsa').map((r) => r.range.start.line).sort((a, b) => a - b);
+  const bRefLines = refs.filter((r) => r.uri.toString() === 'file:///proj/b.sdr').map((r) => r.range.start.line).sort((a, b) => a - b);
   assert.deepStrictEqual(bRefLines, [2, 3], `expected flushed ref lines [2, 3], got ${JSON.stringify(bRefLines)}`);
 
   // 3. Version-change guard: if docB changes while `textDocument/rename` is in flight, stale edits are discarded (returns null)
@@ -172,8 +172,8 @@ async function main() {
 
   // 5. Close + reopen guard: if docB is closed and reopened as a new document instance with the same version, stale edits are discarded
   const docB2 = {
-    uri: { toString: () => 'file:///proj/b.gsa' },
-    languageId: 'geisha',
+    uri: { toString: () => 'file:///proj/b.sdr' },
+    languageId: 'sidra',
     version: 1,
     isClosed: false,
     _text: 'use a.foo\ndef main(): Int = foo()\n',
@@ -188,7 +188,7 @@ async function main() {
   assert.strictEqual(reopenedRes, null, 'expected null WorkspaceEdit when affected document was reopened mid-request');
 
   await ext.deactivate();
-  console.log('PASS [geisha-vscode]: cross-file multi-doc debounce flush, version guard & close/reopen guard verified.');
+  console.log('PASS [sidra-vscode]: cross-file multi-doc debounce flush, version guard & close/reopen guard verified.');
 }
 
 main().catch((err) => {

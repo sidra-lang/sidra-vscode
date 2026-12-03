@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "Geisha",
-  "scopeName": "source.geisha",
+  "name": "Sidra",
+  "scopeName": "source.sidra",
   "patterns": [
     { "include": "#shebang" },
     { "include": "#comments" },
@@ -18,61 +18,61 @@
   ],
   "repository": {
     "shebang": {
-      "name": "comment.line.number-sign.shebang.geisha",
+      "name": "comment.line.number-sign.shebang.sidra",
       "match": "\\A#!.*$"
     },
     "comments": {
       "patterns": [
         {
-          "name": "comment.line.documentation.geisha",
+          "name": "comment.line.documentation.sidra",
           "match": "///.*$"
         },
         {
-          "name": "comment.line.double-slash.geisha",
+          "name": "comment.line.double-slash.sidra",
           "match": "//.*$"
         },
         {
-          "name": "comment.block.geisha",
+          "name": "comment.block.sidra",
           "begin": "/\\*",
           "end": "\\*/"
         }
       ]
     },
     "strings": {
-      "name": "string.quoted.double.geisha",
+      "name": "string.quoted.double.sidra",
       "begin": "\"",
       "end": "\"",
       "patterns": [
         {
-          "name": "constant.character.escape.geisha",
+          "name": "constant.character.escape.sidra",
           "match": "\\\\[nrt0\\\\\"']"
         }
       ]
     },
     "chars": {
-      "name": "string.quoted.single.geisha",
+      "name": "string.quoted.single.sidra",
       "match": "'(?:\\\\[nrt0\\\\\"']|[^'\\\\])'"
     },
     "numbers": {
       "patterns": [
         {
-          "name": "constant.numeric.hex.geisha",
+          "name": "constant.numeric.hex.sidra",
           "match": "\\b0[xX][0-9a-fA-F_]+\\b"
         },
         {
-          "name": "constant.numeric.octal.geisha",
+          "name": "constant.numeric.octal.sidra",
           "match": "\\b0[oO][0-7_]+\\b"
         },
         {
-          "name": "constant.numeric.binary.geisha",
+          "name": "constant.numeric.binary.sidra",
           "match": "\\b0[bB][01_]+\\b"
         },
         {
-          "name": "constant.numeric.float.geisha",
+          "name": "constant.numeric.float.sidra",
           "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?\\b"
         },
         {
-          "name": "constant.numeric.decimal.geisha",
+          "name": "constant.numeric.decimal.sidra",
           "match": "\\b[0-9][0-9_]*\\b"
         }
       ]
@@ -82,53 +82,53 @@
         {
           "match": "\\b(def)\\s+\\(([^)\\s]+)\\)",
           "captures": {
-            "1": { "name": "keyword.declaration.function.geisha" },
-            "2": { "name": "entity.name.function.operator.geisha" }
+            "1": { "name": "keyword.declaration.function.sidra" },
+            "2": { "name": "entity.name.function.operator.sidra" }
           }
         },
         {
           "match": "\\b(def)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
           "captures": {
-            "1": { "name": "keyword.declaration.function.geisha" },
-            "2": { "name": "entity.name.function.geisha" }
+            "1": { "name": "keyword.declaration.function.sidra" },
+            "2": { "name": "entity.name.function.sidra" }
           }
         },
         {
           "match": "\\b(data|type|concept)\\s+([A-Z][a-zA-Z0-9_]*)",
           "captures": {
-            "1": { "name": "keyword.declaration.type.geisha" },
-            "2": { "name": "entity.name.type.geisha" }
+            "1": { "name": "keyword.declaration.type.sidra" },
+            "2": { "name": "entity.name.type.sidra" }
           }
         },
         {
           "match": "\\b(mod)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
           "captures": {
-            "1": { "name": "keyword.declaration.module.geisha" },
-            "2": { "name": "entity.name.namespace.geisha" }
+            "1": { "name": "keyword.declaration.module.sidra" },
+            "2": { "name": "entity.name.namespace.sidra" }
           }
         }
       ]
     },
     "modes": {
-      "name": "storage.modifier.mode.geisha",
+      "name": "storage.modifier.mode.sidra",
       "match": "\\$(?:Scoped|Shared|Local)\\b"
     },
     "keywords": {
       "patterns": [
         {
-          "name": "keyword.control.geisha",
+          "name": "keyword.control.sidra",
           "match": "\\b(?:if|else|while|match|in)\\b"
         },
         {
-          "name": "keyword.declaration.geisha",
+          "name": "keyword.declaration.sidra",
           "match": "\\b(?:def|let|data|type|concept|instance|mod|use|open|as|forall)\\b"
         },
         {
-          "name": "storage.modifier.geisha",
+          "name": "storage.modifier.sidra",
           "match": "\\b(?:pub|extern|noalloc|init|ptr)\\b"
         },
         {
-          "name": "constant.language.boolean.geisha",
+          "name": "constant.language.boolean.sidra",
           "match": "\\b(?:true|false)\\b"
         }
       ]
@@ -136,47 +136,47 @@
     "types": {
       "patterns": [
         {
-          "name": "support.type.primitive.geisha",
+          "name": "support.type.primitive.sidra",
           "match": "\\b(?:Void|Int|Int64|Float|Float32|Bool|Char|String|Ptr|ForeignPtr|ScopedPtr|Arena|Cell|MutArray|ImmArray|List|Option|Result|Vec|StrMap|IntMap|StringBuf|Send|Task|Actor|Chan|MVar|AtomicInt)\\b"
         },
         {
-          "name": "entity.name.type.geisha",
+          "name": "entity.name.type.sidra",
           "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
         }
       ]
     },
     "builtins": {
-      "name": "support.function.builtin.geisha",
+      "name": "support.function.builtin.sidra",
       "match": "\\b(?:printLn|putNumber|putFloat|putF32|putChar|strLen|strByteAt|strSlice|strConcat|strFromBytes|ptrSliceFromStr|ptrSliceToString|ptrIsNull|ptrNull|ptrToString|ptrAllocBytes|ptrAllocBytes64|ptrByteAt|ptrSetByte|ptrOffset|ptrOffset64|ptrCopyBytes|ptrCopyBytes64|ptrCopyFromStr|foreignPtrAlloc|foreignPtrNew|withForeignPtr|withAlloca|withArena|arenaAlloc|scopedPtrOffset|scopedPtrOffset64|scopedPtrByteAt|scopedPtrSetByte|cellNew|cellGet|cellSet|arrayNew|arrayNewZeroed|arrayGet|arraySet|arrayLen|arrayClearSlot|arrayFreeze|immArrayLen|immArrayGet|intToI64|i64ToInt|intToFloat|floatToInt|intToF32|f32ToInt|floatToF32|f32ToFloat|charToInt|intToChar|parTabulate|cFnPtr|gcHandleNew|gcHandleGet|gcHandleFree|gcTrim)\\b"
     },
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.arrow.geisha",
+          "name": "keyword.operator.arrow.sidra",
           "match": "->|=>"
         },
         {
-          "name": "keyword.operator.logical.geisha",
+          "name": "keyword.operator.logical.sidra",
           "match": "&&|\\|\\||!"
         },
         {
-          "name": "keyword.operator.comparison.geisha",
+          "name": "keyword.operator.comparison.sidra",
           "match": "==|!=|<=|>=|<|>"
         },
         {
-          "name": "keyword.operator.bitwise.geisha",
+          "name": "keyword.operator.bitwise.sidra",
           "match": ">>>|<<|>>|&|\\||\\^|~"
         },
         {
-          "name": "keyword.operator.arithmetic.geisha",
+          "name": "keyword.operator.arithmetic.sidra",
           "match": "\\+|-|\\*|/|%"
         },
         {
-          "name": "keyword.operator.try.geisha",
+          "name": "keyword.operator.try.sidra",
           "match": "\\?"
         },
         {
-          "name": "keyword.operator.assignment.geisha",
+          "name": "keyword.operator.assignment.sidra",
           "match": "="
         }
       ]
@@ -184,7 +184,7 @@
     "punctuation": {
       "patterns": [
         {
-          "name": "punctuation.separator.geisha",
+          "name": "punctuation.separator.sidra",
           "match": "[,;:.]"
         }
       ]
