@@ -4,7 +4,7 @@ Official Visual Studio Code extension for the [Sidra](https://github.com/sidra-l
 
 ## Features
 
-- **Syntax Highlighting**: TextMate grammar (`syntaxes/sidra.tmLanguage.json`) covering Sidra keywords, ADT/concept/instance declarations, `///` doc comments, radix/separator numeric literals (`0x`, `0o`, `0b`, `_`), strings/escapes, and built-in types/primitives.
+- **Syntax Highlighting**: Canonical TextMate grammar (`syntaxes/sidra.tmLanguage.json`, synced with [`sidra-lang/sidra.tmLanguage`](https://github.com/sidra-lang/sidra.tmLanguage)) covering Sidra keywords (`for`/`break`/`continue`/`cell`), `pub opaque data`, `verified def` contracts (`requires`/`ensures`/`invariant`/`decreases`/`forall`/`exists`/`==>`), C `extern` FFI (`extern data`, `extern init`, `ptr`/`noalloc`), `///`/`//!` doc comments, radix/separator/suffixed numeric literals (`0x`, `0o`, `0b`, `_`, `i32`/`i64`/`f32`), strings/escapes, `..`/`|>`/`<-`/`@`/`?` operators, and built-in types/primitives.
 - **Language Configuration**: Auto-closing brackets/quotes, comment toggling (`//` and `/* ... */`), and indentation rules (`language-configuration.json`).
 - **Live Diagnostics**: Real-time lex/parse/type/exhaustiveness/`Send` diagnostics from `sidra lsp`.
 - **Hover**: Inferred expression/symbol types combined with `///` doc comments.
@@ -13,7 +13,7 @@ Official Visual Studio Code extension for the [Sidra](https://github.com/sidra-l
 - **Rename Symbol**: Scope-aware single-file and cross-file rename with `prepareRename` validation.
 - **Inlay Hints**: Inferred `let` variable type hints and function call parameter name hints.
 - **Code Actions (Quick Fixes)**: Prefix unused local variables with `_`, insert missing `match` arm skeletons, and auto-import undefined symbols.
-- **Document Symbols**: Hierarchical outline of `def`, `extern def`, `data` (+ variants), `type`, `concept` (+ methods), `instance`, and `mod`.
+- **Document Symbols**: Hierarchical outline of `def`, `extern def`, `data` (+ variants), `type`, `concept` (+ methods), and `instance`.
 - **Completion**: Current-module symbols, imported symbols, `std.*` / `sys.*` modules & exports, built-in primitives, and keywords.
 
 ## Prerequisites
@@ -22,7 +22,7 @@ Ensure the `sidra` compiler binary is installed and available on your `PATH` (or
 
 ```sh
 # From the sidra.sdr repository root:
-make runtime wasm-runtime bootstrap && make install
+make runtime bootstrap && make install
 ```
 
 ## Local Installation (Zero Dependencies)
